@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrome Console MCP Server - Página de Prueba</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .error-btn {
+            background-color: #dc3545;
+        }
+        .error-btn:hover {
+            background-color: #c82333;
+        }
+        #output {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 20px;
+            min-height: 200px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Chrome Console MCP Server - Página de Prueba</h1>
+        <p>Esta página está diseñada para generar diferentes tipos de eventos que el MCP Server puede capturar:</p>
+        
+        <h2>Eventos de Consola</h2>
+        <button onclick="generateConsoleLog()">Console.log</button>
+        <button onclick="generateConsoleWarn()">Console.warn</button>
+        <button onclick="generateConsoleError()">Console.error</button>
+        <button onclick="generateConsoleInfo()">Console.info</button>
+        <button onclick="generateConsoleDebug()">Console.debug</button>
+        
+        <h2>Errores JavaScript</h2>
+        <button class="error-btn" onclick="generateReferenceError()">Reference Error</button>
+        <button class="error-btn" onclick="generateTypeError()">Type Error</button>
+        <button class="error-btn" onclick="generateSyntaxError()">Syntax Error</button>
+        
+        <h2>Requests de Red</h2>
+        <button onclick="makeGetRequest()">GET Request</button>
+        <button onclick="makePostRequest()">POST Request</button>
+        <button onclick="makeFailedRequest()">Failed Request</button>
+        <button onclick="fetchChuckNorrisJoke()">Chuck Norris Joke</button>
+        
+        <h2>Eventos de Página</h2>
+        <button onclick="navigateToNewPage()">Cambiar URL</button>
+        <button onclick="reloadPage()">Recargar Página</button>
+        
+        <div id="output"></div>
+    </div>
+
+    <script>
+        const output = document.getElementById('output');
+        
+        function logToOutput(message) {
+            output.textContent += new Date().toISOString() + ': ' + message + '\n';
+        }
+
+        // Eventos de consola
+        function generateConsoleLog() {
+            console.log('Este es un mensaje de log desde la página de prueba', { data: 'test' });
+            logToOutput('Generated console.log');
+        }
+        
+        function generateConsoleWarn() {
+            console.warn('Este es un warning importante!', { warning: true });
+            logToOutput('Generated console.warn');
+        }
+        
+        function generateConsoleError() {
+            console.error('Este es un error de consola', new Error('Error de prueba'));
+            logToOutput('Generated console.error');
+        }
+        
+        function generateConsoleInfo() {
+            console.info('Información útil sobre la aplicación', { version: '1.0.0' });
+            logToOutput('Generated console.info');
+        }
+        
+        function generateConsoleDebug() {
+            console.debug('Información de debug', { debug: true, timestamp: Date.now() });
+            logToOutput('Generated console.debug');
+        }
+
+        // Errores JavaScript
+        function generateReferenceError() {
+            try {
+                // Esto generará un ReferenceError
+                console.log(variableQueNoExiste);
+            } catch (e) {
+                logToOutput('Generated ReferenceError: ' + e.message);
+            }
+        }
+        
+        function generateTypeError() {
+            try {
+                // Esto generará un TypeError
+                null.toString();
+            } catch (e) {
+                logToOutput('Generated TypeError: ' + e.message);
+            }
+        }
+        
+        function generateSyntaxError() {
+            try {
+                // Usar eval para generar un SyntaxError
+                eval('if (true {');
+            } catch (e) {
+                logToOutput('Generated SyntaxError: ' + e.message);
+            }
+        }
+
+        // Requests de red
+        async function makeGetRequest() {
+            try {
+                const response = await fetch('https://jsonplaceholder.typicode.com/posts/1');
+                const data = await response.json();
+                console.log('GET request successful:', data);
+                logToOutput('Made successful GET request');
+            } catch (error) {
+                console.error('GET request failed:', error);
+                logToOutput('GET request failed: ' + error.message);
+            }
+        }
+        
+        async function makePostRequest() {
+            try {
+                const response = await fetch('https://jsonplaceholder.typicode.com/posts', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        title: 'Test Post',
+                        body: 'This is a test post from MCP server',
+                        userId: 1,
+                    }),
+                });
+                const data = await response.json();
+                console.log('POST request successful:', data);
+                logToOutput('Made successful POST request');
+            } catch (error) {
+                console.error('POST request failed:', error);
+                logToOutput('POST request failed: ' + error.message);
+            }
+        }
+        
+        async function makeFailedRequest() {
+            try {
+                await fetch('https://non-existent-domain-for-testing.com/api');
+                logToOutput('Request should have failed');
+            } catch (error) {
+                console.error('Request failed as expected:', error);
+                logToOutput('Made failed request (expected): ' + error.message);
+            }
+        }
+
+        // Chuck Norris API call
+        async function fetchChuckNorrisJoke() {
+            try {
+                logToOutput('Fetching Chuck Norris joke...');
+                const response = await fetch('https://api.chucknorris.io/jokes/random');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const jokeData = await response.json();
+                
+                // Log the complete response data to console
+                console.log('Chuck Norris API Response (JSON):', JSON.stringify(jokeData, null, 2));
+                console.log('Chuck Norris API Response (Object):', jokeData);
+                console.log('Joke ID:', jokeData.id);
+                console.log('Joke URL:', jokeData.url);
+                console.log('Joke Value:', jokeData.value);
+                console.log('Categories:', jokeData.categories);
+                console.log('Created Date:', jokeData.created_at);
+                console.log('Updated Date:', jokeData.updated_at);
+                
+                logToOutput('Chuck Norris joke fetched successfully!');
+                logToOutput('Joke: ' + jokeData.value);
+                
+            } catch (error) {
+                console.error('Failed to fetch Chuck Norris joke:', error);
+                console.error('Error details:', {
+                    message: error.message,
+                    name: error.name,
+                    stack: error.stack
+                });
+                logToOutput('Failed to fetch Chuck Norris joke: ' + error.message);
+            }
+        }
+
+        // Eventos de página
+        function navigateToNewPage() {
+            // Cambiar el hash para simular navegación
+            window.location.hash = '#page-' + Date.now();
+            logToOutput('Changed page URL hash');
+        }
+        
+        function reloadPage() {
+            logToOutput('Reloading page...');
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000);
+        }
+
+        // Generar un evento inicial
+        window.addEventListener('load', () => {
+            console.log('Página de prueba cargada correctamente');
+            logToOutput('Page loaded - ready for testing');
+        });
+
+        // Capturar errores no manejados
+        window.addEventListener('error', (event) => {
+            logToOutput('Unhandled error caught: ' + event.error.message);
+        });
+
+        // Capturar promesas rechazadas
+        window.addEventListener('unhandledrejection', (event) => {
+            logToOutput('Unhandled promise rejection: ' + event.reason);
+        });
+    </script>
+</body>
+</html>

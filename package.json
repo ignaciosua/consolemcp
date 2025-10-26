@@ -1,0 +1,34 @@
+{
+  "name": "chrome-console-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for capturing Chrome DevTools Protocol events and console messages",
+  "type": "module",
+  "main": "build/index.js",
+  "bin": {
+    "chrome-console-mcp": "./build/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx --watch src/index.ts",
+    "start": "node build/index.js",
+    "test": "jest"
+  },
+  "keywords": ["mcp", "chrome", "devtools", "console", "browser", "debugging"],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.6.0",
+    "chrome-remote-interface": "^0.33.0",
+    "ws": "^8.18.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.12",
+    "tsx": "^4.17.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

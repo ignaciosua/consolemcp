@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "chrome-console-mcp": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/home/neo/ai/consolemcp/build/index.js"]
+    }
+  }
+}
