@@ -1,6 +1,28 @@
-# Chrome Console MCP Server
+# Chrome Console MCP
 
 Un servidor MCP (Model Context Protocol) que captura eventos de consola, red, errores y navegación desde Chrome DevTools Protocol en tiempo real, permitiendo que GitHub Copilot y otros clientes MCP accedan al historial de eventos del navegador.
+
+## 🚀 Opciones de Uso
+
+### Opción 1: Extensión VS Code (Recomendada) ⭐
+
+La forma más fácil de usar Chrome Console MCP es instalando la extensión de VS Code:
+
+1. Instala la extensión "Chrome Console MCP" desde el VS Code Marketplace
+2. Abre el Command Palette (Ctrl+Shift+P)
+3. Ejecuta "Chrome Console MCP: Start Chrome Console Capture"
+4. ¡Listo! La extensión se encarga de todo automáticamente
+
+**Características de la extensión:**
+- ✅ Configuración automática del servidor MCP
+- ✅ Detección automática de Chrome
+- ✅ Interfaz visual para configuración
+- ✅ Indicadores de estado en tiempo real
+- ✅ Gestión automática de procesos
+
+### Opción 2: Servidor Independiente
+
+Para uso avanzado o en otros editores compatibles con MCP, puedes usar el servidor directamente. Ver [mcp-server/README.md](./mcp-server/README.md) para instrucciones detalladas.
 
 ## Características
 

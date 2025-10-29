@@ -1,32 +1,36 @@
 {
-  "name": "chrome-console-mcp-server",
+  "name": "chrome-console-mcp-workspace",
   "version": "1.0.0",
-  "description": "MCP server for capturing Chrome DevTools Protocol events and console messages",
-  "type": "module",
-  "main": "build/index.js",
-  "bin": {
-    "chrome-console-mcp": "./build/index.js"
-  },
+  "description": "Chrome Console MCP workspace with server and VS Code extension",
+  "private": true,
+  "workspaces": [
+    "mcp-server",
+    "vscode-extension"
+  ],
   "scripts": {
-    "build": "tsc",
-    "dev": "tsx --watch src/index.ts",
-    "start": "node build/index.js",
-    "test": "jest"
+    "install:all": "npm install && npm install --prefix mcp-server && npm install --prefix vscode-extension",
+    "build:all": "npm run build --prefix mcp-server && npm run compile --prefix vscode-extension",
+    "dev:server": "npm run dev --prefix mcp-server",
+    "dev:extension": "npm run watch --prefix vscode-extension",
+    "package:extension": "cd vscode-extension && npm run vscode:prepublish && npx vsce package",
+    "test:all": "npm test --prefix mcp-server",
+    "clean": "rm -rf mcp-server/build mcp-server/node_modules vscode-extension/out vscode-extension/node_modules node_modules"
   },
-  "keywords": ["mcp", "chrome", "devtools", "console", "browser", "debugging"],
+  "keywords": [
+    "mcp",
+    "chrome",
+    "devtools",
+    "console",
+    "vscode-extension"
+  ],
   "author": "Your Name",
   "license": "MIT",
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "^0.6.0",
-    "chrome-remote-interface": "^0.33.0",
-    "ws": "^8.18.0",
-    "zod": "^3.23.8"
-  },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "@types/ws": "^8.5.12",
-    "tsx": "^4.17.0",
-    "typescript": "^5.5.0"
+    "@vscode/vsce": "^2.32.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ignaciosua/consolemcp.git"
   },
   "engines": {
     "node": ">=18"
