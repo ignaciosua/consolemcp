@@ -1,0 +1,161 @@
+{
+  "name": "chrome-console-mcp-extension",
+  "displayName": "Chrome Console MCP",
+  "description": "Capture Chrome browser events and analyze them with AI. Real-time console logs, network requests, and JavaScript errors for GitHub Copilot and Claude Code.",
+  "version": "1.0.3",
+  "publisher": "IgnacioSuarezH",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Debuggers", "Other", "Testing"],
+  "keywords": [
+    "chrome", 
+    "console", 
+    "debugging", 
+    "devtools", 
+    "browser", 
+    "mcp", 
+    "copilot", 
+    "claude", 
+    "ai", 
+    "network", 
+    "javascript", 
+    "errors", 
+    "logging",
+    "web development",
+    "frontend"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+
+  "contributes": {
+    "commands": [
+      {
+        "command": "chrome-console-mcp.start",
+        "title": "Start Chrome Console Capture",
+        "category": "Chrome Console MCP"
+      },
+      {
+        "command": "chrome-console-mcp.stop",
+        "title": "Stop Chrome Console Capture",
+        "category": "Chrome Console MCP"
+      },
+      {
+        "command": "chrome-console-mcp.restart",
+        "title": "Restart Chrome Console Capture",
+        "category": "Chrome Console MCP"
+      },
+      {
+        "command": "chrome-console-mcp.configure",
+        "title": "Configure Settings",
+        "category": "Chrome Console MCP"
+      },
+      {
+        "command": "chrome-console-mcp.showStats",
+        "title": "Show Event Statistics",
+        "category": "Chrome Console MCP"
+      },
+      {
+        "command": "chrome-console-mcp.openChrome",
+        "title": "Launch Chrome with Debug Port",
+        "category": "Chrome Console MCP"
+      },
+      {
+        "command": "chrome-console-mcp.configureMcp",
+        "title": "Configure MCP Agent (Claude Code)",
+        "category": "Chrome Console MCP"
+      },
+      {
+        "command": "chrome-console-mcp.mcpStatus",
+        "title": "Show MCP Configuration Status",
+        "category": "Chrome Console MCP"
+      }
+    ],
+    "configuration": {
+      "title": "Chrome Console MCP",
+      "properties": {
+        "chrome-console-mcp.chromeDebugPort": {
+          "type": "number",
+          "default": 9222,
+          "description": "Chrome remote debugging port"
+        },
+        "chrome-console-mcp.autoStart": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically start capture when VS Code opens"
+        },
+        "chrome-console-mcp.chromePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to Chrome executable (leave empty for auto-detection)"
+        },
+        "chrome-console-mcp.showNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show notifications for capture events"
+        },
+        "chrome-console-mcp.eventFilters": {
+          "type": "object",
+          "default": {
+            "console": true,
+            "network": true,
+            "error": true,
+            "page": true
+          },
+          "description": "Event types to capture"
+        }
+      }
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "chrome-console-mcp.start",
+          "when": "!chrome-console-mcp.capturing"
+        },
+        {
+          "command": "chrome-console-mcp.stop",
+          "when": "chrome-console-mcp.capturing"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "@types/node": "^20.x",
+    "@typescript-eslint/eslint-plugin": "^7.14.1",
+    "@typescript-eslint/parser": "^7.11.0",
+    "eslint": "^8.57.0",
+    "typescript": "^5.4.5",
+    "@vscode/test-cli": "^0.0.9",
+    "@vscode/test-electron": "^2.4.0",
+    "@vscode/vsce": "^2.29.0"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2",
+    "tree-kill": "^1.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ignaciosua/consolemcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ignaciosua/consolemcp/issues"
+  },
+  "homepage": "https://github.com/ignaciosua/consolemcp#readme",
+  "qna": "https://github.com/ignaciosua/consolemcp/discussions",
+
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  }
+}
